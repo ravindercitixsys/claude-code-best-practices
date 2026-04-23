@@ -29,6 +29,23 @@ If you are in the middle of a long task, use the `/compact` command to squish th
 *   **Pro Tip:** Give Claude a "memory anchor." Before you compact, explicitly ask Claude to preserve key decisions in its summary so they don't get lost in the compression.
 *   **Example:** Type: *"Before we compact, make sure to remember that we decided to use Scoped lifetimes for the `IUserRepository` instead of Singleton to prevent database context thread issues."*
 
+### 4. Ask for a Plan First
+Instead of immediately asking to fix a bug, ask Claude to investigate and formulate a plan before you allow it to start modifying the code. This allows you to verify its strategy and saves time.
+*   **Example:** Say, *"I have this bug, can you search around, figure out what's causing it, and just tell me a plan on how we're going to fix it."*
+*   **Pro Tip:** Keep an eye on the to-do list Claude generates for its plan. If you see something that doesn't make sense, press the **Escape** key to stop it and correct its path.
+
+### 5. Optimize Permission Management
+Speed up your workflow by configuring settings to automatically approve safe, frequent bash commands (like `npm run test`). Alternatively, press Shift + Tab to trigger auto-accept mode, letting Claude work without manual approvals.
+*   **Example:** If you are tired of manually typing "yes" to approve your testing suite, configure Claude's settings to always approve commands like `npm run test` automatically.
+
+### 6. Smart "Vibe Coding"
+Use Test-Driven Development (TDD) alongside Claude. Have it make small changes, run tests, check TypeScript/linting, and commit regularly so you can easily revert if it goes off track.
+*   **Example:** Instead of asking for a massive refactor all at once, have Claude make a small change, run the tests to ensure they pass, and commit. If Claude goes off the rails on the next step, you can easily fall back and try again.
+
+### 7. Expand Integrations
+Expand capabilities by installing well-documented CLI tools (like GitHub's `gh` CLI) directly on your machine instead of using complex MCP servers. Make sure to utilize the robust new integrations available directly within VS Code and JetBrains.
+*   **Example:** Because Claude is excellent at using the terminal, installing the GitHub `gh` CLI on your machine allows Claude to manage your pull requests and repository directly without needing extra custom server setups.
+  
 ---
 
 ## 🎮 Cheat Codes for Faster & More Accurate Results
