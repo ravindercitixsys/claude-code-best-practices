@@ -1,2 +1,54 @@
-# claude-code-best-practices
-claude-code-best-practices
+# Mastering Claude Code: Memory Best Practices & Cheat Codes
+
+**A Beginner's Guide to Coding Smarter and Faster!**
+
+## What is "Context"? (And Why It Matters)
+Think of **context** as Claude's short-term memory—it holds your current conversation history, files, and code. Just like a human brain, if you stuff too much information in at once, Claude's memory fills up and it starts making mistakes or forgetting earlier instructions. 
+
+**The Golden Rule:** Treat context as your most valuable resource. Keep it clean and focused!
+
+---
+
+## 🛠 Best Practices
+
+### 1. The "CLAUDE.md" Rulebook
+Create a file named `CLAUDE.md` in your project folder. It acts as a permanent cheat sheet for Claude, telling it the rules of your project, the technology you use, and helpful commands. 
+
+*   **Keep it short!** If the file gets too long and bloated, Claude will start ignoring your actual instructions. 
+*   **Example:** Inside your `CLAUDE.md`, you could write: 
+    * *"Build command: `dotnet build && dotnet run`"*
+    * *"We use .NET 8 and Entity Framework Core"*
+    * *"Always use `async/await` for database calls and avoid `.Result`."*
+
+### 2. Clear Your Memory Often (`/clear`)
+When you finish one task and want to start a completely different one, type `/clear`. This completely wipes the short-term memory so Claude isn't distracted by old code. A fresh start with a clean prompt almost always works better than a long, messy conversation full of corrections.
+*   **Example:** If you just finished debugging a tricky dependency injection issue in `Program.cs` and are about to start writing a brand new API endpoint in `OrderController.cs`, type `/clear` first so Claude doesn't get confused by the old debugging code!
+
+### 3. Use "Compaction" to Save Space (`/compact`)
+If you are in the middle of a long task, use the `/compact` command to squish the chat history into a short summary and free up space. 
+*   **Pro Tip:** Give Claude a "memory anchor." Before you compact, explicitly ask Claude to preserve key decisions in its summary so they don't get lost in the compression.
+*   **Example:** Type: *"Before we compact, make sure to remember that we decided to use Scoped lifetimes for the `IUserRepository` instead of Singleton to prevent database context thread issues."*
+
+---
+
+## 🎮 Cheat Codes for Faster & More Accurate Results
+
+### Cheat Code #1: Reference, Don't Copy-Paste
+If Claude already looked at a file, you don't need to copy and paste the code back into the chat. Simply reference the line numbers. Re-pasting code that Claude already knows is redundant and costs tokens unnecessarily.
+*   **Example:** Say, *"In `AuthController.cs`, look at lines 42–58 and fix the JWT token expiration bug."*
+
+### Cheat Code #2: Ask for "Diffs"
+If you only need to change a few lines of code in a massive file, do not let Claude rewrite the whole file. Tell Claude: *"Give me the changes as a diff, not the full file"*. For a large file where only a few lines change, a diff uses a tiny fraction of the memory a full rewrite would use.
+*   **Example:** Say, *"I only need to add one new DbSet property to the `ApplicationDbContext.cs` file. Give me the changes as a diff, not the full 300-line file."*
+
+### Cheat Code #3: The "Session Handoff"
+When your chat is getting too long and sluggish, ask Claude: *"Write a session handoff note summarizing what we built, decisions we made, and what is next"*. Start a brand new session, paste that summary in, and you instantly get all your deep context back without wasting memory.
+*   **Example:** Ask Claude, *"Write a session handoff note summarizing how we set up the Entity Framework migrations, why we chose PostgreSQL, and what's next for the User model."*
+
+### Cheat Code #4: The "Double Esc" Time Machine
+If Claude makes a mistake or goes down the wrong path, don't argue with it—that just clutters your history. Press the **Escape (Esc)** key twice, or type `/rewind`. This acts as a time machine, deleting the mistake and restoring your conversation and code state to exactly how it was before the error.
+*   **Example:** If Claude starts hallucinating an outdated ASP.NET MVC 5 library instead of using modern ASP.NET Core Minimal APIs, don't try to explain the mistake. Just press `Esc` twice and try a different prompt!
+
+### Cheat Code #5: The `/btw` Whisper
+Need to ask a quick random question without messing up your main project's memory? Type `/btw` followed by your question. The answer will pop up in a dismissible overlay and completely vanish from Claude's conversation history when you close it.
+*   **Example:** Type: *"/btw What is the exact LINQ syntax to GroupBy a property and select the first item of each group in C#?"*
