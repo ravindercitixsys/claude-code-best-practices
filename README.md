@@ -52,3 +52,23 @@ If Claude makes a mistake or goes down the wrong path, don't argue with it—tha
 ### Cheat Code #5: The `/btw` Whisper
 Need to ask a quick random question without messing up your main project's memory? Type `/btw` followed by your question. The answer will pop up in a dismissible overlay and completely vanish from Claude's conversation history when you close it.
 *   **Example:** Type: *"/btw What is the exact LINQ syntax to GroupBy a property and select the first item of each group in C#?"*
+
+### Cheat Code #6: `Auto-Accept` Mode
+Press **Shift + Tab** to trigger auto-accept mode, which allows Claude to just start working without asking for permission on every single bash command or write action.
+*   **Example:** Press **Shift + Tab** to allow Claude to automatically execute routine read/write actions or test commands (like `npm run test`) without manual approval prompts.
+
+### Cheat Code #7: Prompt `Think Hard`
+Instructing Claude to `think hard` triggers extended thinking capabilities. Starting with Claude 4, models can actively think between tool calls, displaying lighter gray text while heavily analyzing bugs or codebase structures before making changes.
+*   **Example:** Say, *"Think hard and figure out what's in this project."*
+
+### Cheat Code #8: Switch Models on the Fly
+Type `/model` or `/config` directly in the terminal to quickly switch your underlying model based on your current task's complexity.
+*   **Example:** Type *"/model"* to easily switch your session from Sonnet to Opus if you need a different level of reasoning for a complex task.
+
+### Cheat Code #9: Multi-Agent Workflows
+Run multiple instances of Claude Code simultaneously in different tabs or Tmux. To make them collaborate, ask one agent to write its findings or to-dos to a shared file and have the second agent read that file to pick up the next task.
+*   **Example:** Say to Agent 1, *"I need you to write some stuff in `ticket.md` for another developer,"* and then say to Agent 2, *"Read `ticket.md`, another developer left this note for you. This is what you're going to work on."*
+
+### Cheat Code #10: `Drag-and-Drop` Visuals
+Because the models are multimodal, you can simply drop a mockup image or screenshot directly into the terminal and ask Claude to build the UI based directly on it.
+*   **Example:** Drag an image into the terminal and say, *"Look at this `mock.png` and then build the website for me."*
